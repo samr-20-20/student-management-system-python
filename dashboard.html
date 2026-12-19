@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Campus ERP - Admin Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1effb;
+    font-family: 'Inter', sans-serif;
+    color: #25263a;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #111111;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 14px;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 700;
+    padding: 5px 12px 35px;
+}
+
+.brand span {
+    color: #b9a7ff;
+}
+
+.menu-title {
+    font-size: 10px;
+    color: #858585;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.nav-link-custom {
+    display: block;
+    color: #c9c9c9;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    background: #ffffff;
+    color: #171717;
+}
+
+/* Main */
+.main {
+    margin-left: 220px;
+    padding: 22px 28px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.search-box {
+    width: 280px;
+    border: none;
+    background: white;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 12px;
+    outline: none;
+}
+
+.profile {
+    background: white;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 15px rgba(35, 29, 70, 0.035);
+}
+
+.welcome-panel {
+    min-height: 155px;
+    display: flex;
+    align-items: center;
+}
+
+.welcome-panel h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.welcome-panel p {
+    color: #9699a5;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 400px;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.stat-card {
+    border-radius: 12px;
+    padding: 17px;
+    height: 115px;
+}
+
+.stat-card small {
+    font-size: 11px;
+    color: #666b7a;
+}
+
+.stat-card h3 {
+    font-size: 27px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.stat-one {
+    background: #e7e2ff;
+}
+
+.stat-two {
+    background: #fff0b7;
+}
+
+.stat-three {
+    background: #d9f3ed;
+}
+
+.management-link {
+    display: block;
+    text-decoration: none;
+    color: #333449;
+    padding: 14px 12px;
+    border: 1px solid #eeeeF4;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    transition: .2s;
+}
+
+.management-link:hover {
+    background: #f5f2ff;
+    border-color: #cfc5ff;
+}
+
+.management-link strong {
+    display: block;
+    font-size: 12px;
+}
+
+.management-link small {
+    color: #999ba7;
+    font-size: 10px;
+}
+
+.management-link .arrow {
+    float: right;
+    color: #8070c7;
+}
+
+.report-panel p {
+    color: #888b98;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #29263f;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-size: 11px;
+}
+
+.primary-btn:hover {
+    background: #514777;
+    color: white;
+}
+
+.footer {
+    font-size: 10px;
+    color: #999;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media(max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="brand">
+        CAMPUS<span>ERP</span>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="{{ url_for('dashboard') }}" class="nav-link-custom active">
+        ▦ &nbsp; Dashboard
+    </a>
+
+    <a href="{{ url_for('students') }}" class="nav-link-custom">
+        ♙ &nbsp; Students
+    </a>
+
+    <a href="{{ url_for('faculty') }}" class="nav-link-custom">
+        ♧ &nbsp; Faculty
+    </a>
+
+    <a href="{{ url_for('subjects') }}" class="nav-link-custom">
+        ▤ &nbsp; Subjects
+    </a>
+
+    <a href="{{ url_for('admin_attendance') }}" class="nav-link-custom">
+        ◷ &nbsp; Attendance
+    </a>
+
+    <!-- NEW: Attendance Percentage -->
+    <a href="{{ url_for('attendance_percentage') }}"
+       class="nav-link-custom">
+        % &nbsp; Attendance Percentage
+    </a>
+
+    <div class="menu-title mt-5">ACCOUNT</div>
+
+    <a href="{{ url_for('logout') }}" class="nav-link-custom">
+        ↪ &nbsp; Logout
+    </a>
+
+</aside>
+
+
+<!-- Main Dashboard -->
+<main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+
+        <input type="text" class="search-box"
+               placeholder="⌕  Search dashboard">
+
+        <div class="profile">
+            Admin &nbsp; | &nbsp;
+            <strong>{{ session['username'] }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- Welcome and Statistics -->
+    <div class="row g-3">
+
+        <div class="col-lg-7">
+
+            <div class="panel welcome-panel">
+
+                <div>
+                    <h2>
+                        Welcome back, {{ session['username'] }}!
+                    </h2>
+
+                    <p>
+                        Manage your college attendance system,
+                        student information, faculty and subjects
+                        from your administration dashboard.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-5">
+
+            <div class="row g-2">
+
+                <div class="col-6">
+                    <div class="stat-card stat-one">
+                        <small>Total Students</small>
+                        <h3>{{ student_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6">
+                    <div class="stat-card stat-two">
+                        <small>Total Faculty</small>
+                        <h3>{{ faculty_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="stat-card stat-three">
+                        <small>Total Subjects</small>
+                        <h3>{{ subject_count }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- Attendance Statistics -->
+
+<div class="row g-4 mt-2">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Total Attendance</h6>
+            <h2>{{ total_attendance }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Present</h6>
+            <h2 class="text-success">{{ present_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Absent</h6>
+            <h2 class="text-danger">{{ absent_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Overall Attendance</h6>
+            <h2>{{ overall_percentage }}%</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3">
+            <h6>Students Below 75%</h6>
+            <h2 class="text-warning">{{ low_attendance_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Attendance Charts -->
+
+<div class="row g-4 mt-3">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h5 class="mb-3">Present vs Absent</h5>
+            <canvas id="attendancePieChart"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h5 class="mb-3">Attendance Overview</h5>
+            <canvas id="attendanceBarChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const presentCount = Number("{{ present_count }}");
+const absentCount = Number("{{ absent_count }}");
+
+new Chart(document.getElementById('attendancePieChart'), {
+    type: 'pie',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            data: [presentCount, absentCount],
+            backgroundColor: ['#198754', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+new Chart(document.getElementById('attendanceBarChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            label: 'Attendance Records',
+            data: [presentCount, absentCount],
+            backgroundColor: ['#198754', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+</script>
+
+
+    <!-- Management and Reports -->
+    <div class="row g-3 mt-2">
+
+        <div class="col-lg-7">
+
+            <div class="panel">
+
+                <h5 class="section-title">
+                    Quick Management
+                </h5>
+
+                <a href="{{ url_for('students') }}"
+                   class="management-link">
+                    <span class="arrow">→</span>
+                    <strong>Manage Students</strong>
+                    <small>Add, update, search and manage student records</small>
+                </a>
+
+                <a href="{{ url_for('faculty') }}"
+                   class="management-link">
+                    <span class="arrow">→</span>
+                    <strong>Manage Faculty</strong>
+                    <small>Maintain faculty details and information</small>
+                </a>
+
+                <a href="{{ url_for('subjects') }}"
+                   class="management-link">
+                    <span class="arrow">→</span>
+                    <strong>Manage Subjects</strong>
+                    <small>Create subjects and assign faculty</small>
+                </a>
+
+                <a href="{{ url_for('admin_attendance') }}"
+                   class="management-link">
+                    <span class="arrow">→</span>
+                    <strong>Attendance Reports</strong>
+                    <small>View and review student attendance records</small>
+                </a>
+
+                <!-- NEW: Attendance Percentage Report -->
+                <a href="{{ url_for('attendance_percentage') }}"
+                   class="management-link mb-0">
+                    <span class="arrow">→</span>
+                    <strong>Attendance Percentage Report</strong>
+                    <small>Calculate attendance and identify students below 75%</small>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-5">
+
+            <div class="panel report-panel">
+
+                <h5 class="section-title">
+                    Attendance Management
+                </h5>
+
+                <p>
+                    Review attendance records across your institution.
+                    Check student attendance details and access
+                    the complete attendance report.
+                </p>
+
+                <hr>
+
+                <p>
+                    Keep student attendance information updated
+                    and monitor records regularly.
+                </p>
+
+                <a href="{{ url_for('admin_attendance') }}"
+                   class="primary-btn">
+                    View Attendance Reports
+                </a>
+
+                <a href="{{ url_for('attendance_percentage') }}"
+                   class="primary-btn mt-2">
+                    View Attendance Percentage
+                </a>
+                <a href="{{ url_for('download_attendance_excel') }}"
+   class="primary-btn mt-2">
+    Download Excel Report
+</a>
+                <a href="{{ url_for('download_attendance_pdf') }}"
+   class="primary-btn mt-2">
+    Download PDF Report
+</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        Campus ERP · Student Attendance Management System
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

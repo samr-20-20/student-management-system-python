@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Manage Faculty | Campus ERP</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1effb;
+            color: #25263a;
+            margin: 0;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #111111;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 25px 14px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 700;
+            padding: 5px 12px 35px;
+            color: white;
+        }
+
+        .brand span {
+            color: #b9a7ff;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            color: #858585;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link-custom {
+            display: block;
+            color: #c9c9c9;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 7px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            background: white;
+            color: #171717;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 220px;
+            padding: 22px 28px;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #858197;
+            font-size: 14px;
+        }
+
+        /* CONTENT CARDS */
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(40, 35, 70, 0.05);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #55516b;
+        }
+
+        .form-control {
+            border: 1px solid #e5e2ef;
+            border-radius: 9px;
+            padding: 11px;
+            font-size: 13px;
+        }
+
+        .form-control:focus {
+            border-color: #8174b5;
+            box-shadow: 0 0 0 3px rgba(129, 116, 181, 0.12);
+        }
+
+        /* BUTTONS */
+        .save-btn,
+        .search-btn {
+            background: #111111;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-size: 13px;
+        }
+
+        .save-btn:hover,
+        .search-btn:hover {
+            background: #333333;
+            color: white;
+        }
+
+        .back-btn {
+            background: white;
+            color: #25263a;
+            border: 1px solid #ded9ec;
+            border-radius: 8px;
+            padding: 10px 17px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-btn:hover {
+            background: #f5f2ff;
+            color: #25263a;
+        }
+
+        /* TABLE */
+        .table thead th {
+            background: #f3f1fa;
+            color: #5d5872;
+            font-size: 12px;
+            padding: 14px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 13px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #faf9ff;
+        }
+
+        /* DELETE MODAL */
+        .delete-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 22, 45, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .delete-modal-overlay.show {
+            display: flex;
+        }
+
+        .delete-modal {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.18);
+            animation: modalAppear 0.2s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .delete-icon {
+            width: 65px;
+            height: 65px;
+            background: #fff0f0;
+            color: #dc3545;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .delete-modal h4 {
+            color: #242236;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .delete-modal p {
+            color: #777487;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .delete-modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .delete-cancel {
+            background: #f1effb;
+            color: #514a70;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .delete-confirm {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .delete-cancel:hover {
+            background: #e6e2f5;
+        }
+
+        .delete-confirm:hover {
+            background: #bb2d3b;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ADMIN SIDEBAR -->
+    {% with active_page='faculty' %}
+        {% include 'admin_sidebar.html' %}
+    {% endwith %}
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- PAGE HEADING -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+
+            <div>
+                <h2 class="page-title">Manage Faculty</h2>
+
+                <p class="subtitle">
+                    Add and manage faculty member information.
+                </p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-info alert-dismissible fade show">
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert">
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- ADD FACULTY FORM -->
+        <div class="content-card mb-4">
+
+            <h5 class="section-title">Add New Faculty</h5>
+
+            <form method="POST" action="{{ url_for('add_faculty') }}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Faculty Name</label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Mobile Number</label>
+
+                        <input type="text"
+                               name="mobile_no"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Username</label>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Password</label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="save-btn">
+                        Save Faculty
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- FACULTY RECORDS -->
+        <div class="content-card">
+
+            <h5 class="section-title">Faculty Records</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Username</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for faculty in faculty_list %}
+
+                        <tr>
+
+                            <td>{{ faculty.faculty_id }}</td>
+
+                            <td class="fw-semibold">
+                                {{ faculty.name }}
+                            </td>
+
+                            <td>{{ faculty.email }}</td>
+
+                            <td>{{ faculty.mobile_no }}</td>
+
+                            <td>{{ faculty.username }}</td>
+
+                            <td class="text-nowrap">
+
+                                <a href="{{ url_for('edit_faculty', faculty_id=faculty.faculty_id) }}"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-danger btn-sm"
+                                        data-delete-url="{{ url_for('delete_faculty', faculty_id=faculty.faculty_id) }}"
+                                        data-delete-message="Are you sure you want to delete this faculty member?">
+
+                                    Delete
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6"
+                                class="text-center text-muted py-4">
+                                No faculty members added yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="delete-modal-overlay" id="deleteModal">
+
+        <div class="delete-modal">
+
+            <div class="delete-icon">
+                !
+            </div>
+
+            <h4>Confirm Deletion</h4>
+
+            <p id="deleteMessage">
+                Are you sure you want to delete this faculty member?
+            </p>
+
+            <form id="deleteForm" method="POST">
+
+                <div class="delete-modal-actions">
+
+                    <button type="button"
+                            class="delete-cancel"
+                            id="cancelDelete">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="delete-confirm">
+                        Yes, Delete
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const deleteModal = document.getElementById("deleteModal");
+        const deleteForm = document.getElementById("deleteForm");
+        const deleteMessage = document.getElementById("deleteMessage");
+        const cancelDelete = document.getElementById("cancelDelete");
+
+        // Open confirmation modal
+        document.querySelectorAll("[data-delete-url]").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                deleteForm.action = this.dataset.deleteUrl;
+
+                deleteMessage.textContent =
+                    this.dataset.deleteMessage;
+
+                deleteModal.classList.add("show");
+
+            });
+
+        });
+
+        // Cancel deletion
+        cancelDelete.addEventListener("click", function () {
+            deleteModal.classList.remove("show");
+        });
+
+        // Close modal when clicking outside
+        deleteModal.addEventListener("click", function (event) {
+
+            if (event.target === deleteModal) {
+                deleteModal.classList.remove("show");
+            }
+
+        });
+
+        // Close modal using Escape key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                deleteModal.classList.remove("show");
+            }
+
+        });
+    </script>
+
+</body>
+</html>

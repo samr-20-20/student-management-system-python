@@ -1,0 +1,31 @@
+
+<aside class="sidebar">
+
+    <div class="brand">
+        CAMPUS<span>ERP</span>
+    </div>
+
+    <div class="menu-title">FACULTY MENU</div>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-link-custom {% if active_page == 'dashboard' %}active{% endif %}">
+        ▦ &nbsp; Dashboard
+    </a>
+
+    <a href="{{ url_for('mark_attendance') }}"
+       class="nav-link-custom {% if active_page == 'mark_attendance' %}active{% endif %}">
+        ◷ &nbsp; Mark Attendance
+    </a>
+
+    <a href="{{ url_for('faculty_attendance') }}"
+       class="nav-link-custom {% if active_page == 'history' %}active{% endif %}">
+        ▤ &nbsp; Attendance History
+    </a>
+
+    <div class="menu-title mt-5">ACCOUNT</div>
+
+    <a href="{{ url_for('logout') }}" class="nav-link-custom">
+        ↪ &nbsp; Logout
+    </a>
+
+</aside>

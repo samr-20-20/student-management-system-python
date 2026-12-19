@@ -1,0 +1,46 @@
+
+<aside class="sidebar">
+
+    <div class="brand">
+        CAMPUS<span>ERP</span>
+    </div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="nav-link-custom {% if active_page == 'dashboard' %}active{% endif %}">
+        ▦ &nbsp; Dashboard
+    </a>
+
+    <a href="{{ url_for('students') }}"
+       class="nav-link-custom {% if active_page == 'students' %}active{% endif %}">
+        ♙ &nbsp; Students
+    </a>
+
+    <a href="{{ url_for('faculty') }}"
+       class="nav-link-custom {% if active_page == 'faculty' %}active{% endif %}">
+        ♧ &nbsp; Faculty
+    </a>
+
+    <a href="{{ url_for('subjects') }}"
+       class="nav-link-custom {% if active_page == 'subjects' %}active{% endif %}">
+        ▤ &nbsp; Subjects
+    </a>
+
+    <a href="{{ url_for('admin_attendance') }}"
+       class="nav-link-custom {% if active_page == 'attendance' %}active{% endif %}">
+        ◷ &nbsp; Attendance
+    </a>
+
+    <a href="{{ url_for('attendance_percentage') }}"
+       class="nav-link-custom {% if active_page == 'percentage' %}active{% endif %}">
+        % &nbsp; Attendance Percentage
+    </a>
+
+    <div class="menu-title mt-5">ACCOUNT</div>
+
+    <a href="{{ url_for('logout') }}" class="nav-link-custom">
+        ↪ &nbsp; Logout
+    </a>
+
+</aside>

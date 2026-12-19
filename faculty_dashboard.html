@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faculty Dashboard - Campus ERP</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f1effb;
+    font-family: 'Inter', sans-serif;
+    color: #25263a;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #111;
+    position: fixed;
+    padding: 25px 14px;
+    color: white;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 700;
+    padding: 5px 12px 35px;
+}
+
+.brand span { color: #b9a7ff; }
+
+.menu-title {
+    font-size: 10px;
+    color: #858585;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.nav-link-custom {
+    display: block;
+    color: #c9c9c9;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+    background: white;
+    color: #171717;
+}
+
+.main {
+    margin-left: 220px;
+    padding: 22px 28px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile {
+    background: white;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.search-box {
+    width: 280px;
+    border: none;
+    background: white;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 12px;
+}
+
+.panel {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 3px 15px rgba(35,29,70,.035);
+}
+
+.welcome h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.welcome p {
+    font-size: 12px;
+    color: #9295a2;
+    line-height: 1.8;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.management-link {
+    display: block;
+    text-decoration: none;
+    color: #333449;
+    padding: 15px 12px;
+    border: 1px solid #eeeeF4;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.management-link:hover {
+    background: #f5f2ff;
+    border-color: #cfc5ff;
+}
+
+.management-link strong {
+    display: block;
+    font-size: 12px;
+}
+
+.management-link small {
+    font-size: 10px;
+    color: #999ba7;
+}
+
+.management-link span {
+    float: right;
+    color: #8070c7;
+}
+
+.stat-card {
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 120px;
+}
+
+.stat-card small {
+    font-size: 11px;
+    color: #666b7a;
+}
+
+.stat-card h3 {
+    font-size: 25px;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.stat-one { background: #e7e2ff; }
+.stat-two { background: #fff0b7; }
+
+.footer {
+    text-align: center;
+    font-size: 10px;
+    color: #999;
+    margin-top: 35px;
+}
+
+@media(max-width:768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .search-box { width: 100%; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">CAMPUS<span>ERP</span></div>
+
+    <div class="menu-title">FACULTY MENU</div>
+
+    <a href="{{ url_for('dashboard') }}" class="nav-link-custom active">
+        ▦ &nbsp; Dashboard
+    </a>
+
+    <a href="{{ url_for('mark_attendance') }}" class="nav-link-custom">
+        ◷ &nbsp; Mark Attendance
+    </a>
+
+    <a href="{{ url_for('faculty_attendance') }}" class="nav-link-custom">
+        ▤ &nbsp; Attendance History
+    </a>
+
+    <div class="menu-title mt-5">ACCOUNT</div>
+
+    <a href="{{ url_for('logout') }}" class="nav-link-custom">
+        ↪ &nbsp; Logout
+    </a>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+
+        <input type="text" class="search-box"
+               placeholder="⌕  Search dashboard">
+
+        <div class="profile">
+            Faculty | <strong>{{ session['username'] }}</strong>
+        </div>
+
+    </div>
+
+    <div class="panel welcome mb-4">
+
+        <h2>Welcome back, {{ session['username'] }}!</h2>
+
+        <p>
+            Manage your classes and student attendance from one place.
+            Mark attendance and review your previous attendance records.
+        </p>
+
+    </div>
+
+    <h5 class="section-title">Faculty Workspace</h5>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+
+            <div class="stat-card stat-one">
+
+                <small>ATTENDANCE MANAGEMENT</small>
+
+                <h3>Mark Attendance</h3>
+
+                <a href="{{ url_for('mark_attendance') }}"
+                   class="btn btn-dark btn-sm mt-2">
+                    Open
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="stat-card stat-two">
+
+                <small>PREVIOUS RECORDS</small>
+
+                <h3>Attendance History</h3>
+
+                <a href="{{ url_for('faculty_attendance') }}"
+                   class="btn btn-dark btn-sm mt-2">
+                    View Records
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-3 mt-2">
+
+        <div class="col-lg-7">
+
+            <div class="panel">
+
+                <h5 class="section-title">Quick Access</h5>
+
+                <a href="{{ url_for('mark_attendance') }}"
+                   class="management-link">
+                    <span>→</span>
+                    <strong>Mark Student Attendance</strong>
+                    <small>Select a subject, date and student attendance status</small>
+                </a>
+
+                <a href="{{ url_for('faculty_attendance') }}"
+                   class="management-link mb-0">
+                    <span>→</span>
+                    <strong>View Attendance History</strong>
+                    <small>Review and correct previously recorded attendance</small>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="panel">
+
+                <h5 class="section-title">Faculty Information</h5>
+
+                <p class="text-muted small">
+                    You can manage attendance for the subjects assigned
+                    to your faculty account.
+                </p>
+
+                <hr>
+
+                <p class="small mb-0">
+                    Use Attendance History to review your saved records.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Campus ERP · Student Attendance Management System
+    </div>
+
+</main>
+
+</body>
+</html>
